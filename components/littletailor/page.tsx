@@ -14,7 +14,7 @@ const LANG_NAME: Record<Lang, string> = { en: "English", ko: "한국어" };
 // emails and the web addresses in the text become links (a sentence's last full stop stays out of the address; long
 // addresses wrap rather than push the page sideways on a phone)
 const LINK =
-  /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|support\.google\.com\/policies\/contact\/general_privacy_form|priv\.gc\.ca|cai\.gouv\.qc\.ca|kopico\.go\.kr|privacy\.kisa\.or\.kr|spo\.go\.kr|ecrm\.police\.go\.kr)/g;
+  /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|support\.google\.com\/policies\/contact\/general_privacy_form|apple\.com\/legal\/privacy|policies\.google\.com\/(?:privacy|technologies\/(?:partner-sites|retention))|myadcenter\.google\.com|priv\.gc\.ca|cai\.gouv\.qc\.ca|kopico\.go\.kr|privacy\.kisa\.or\.kr|spo\.go\.kr|ecrm\.police\.go\.kr)/g;
 function linkify(text: string): ReactNode[] {
   return text.split(LINK).map((part, i) =>
     i % 2 === 0 ? part : (
@@ -41,6 +41,10 @@ function LegalArticle({ lang, doc, anchor, first }: { lang: Lang; doc: LegalDoc;
       <H className="text-3xl font-extrabold tracking-tight sm:text-4xl">{doc.title}</H>
       <p className="mt-2 text-sm font-semibold text-ink/60">{lang === "ko" ? `시행일 ${doc.updated}` : `Last updated ${doc.updated}`}</p>
       <div className="mt-4">{doc.intro.map(render)}</div>
+      <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-violet">
+        <a href={`#${anchor("choices")}`} className="underline underline-offset-4">{lang === "ko" ? "광고와 개인정보 선택" : "Ad privacy choices"}</a>
+        <a href={`#${anchor("delete")}`} className="underline underline-offset-4">{lang === "ko" ? "계정과 데이터 삭제" : "Delete account and data"}</a>
+      </nav>
       {doc.sections.map((s) => (
         <section key={s.h} id={s.id && anchor(s.id)} className="mt-10 scroll-mt-20">
           <h3 className="text-xl font-bold">{s.h}</h3>
