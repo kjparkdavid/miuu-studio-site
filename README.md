@@ -49,10 +49,9 @@ where they are.
 
 - `lib/littletailorLegal.ts` — all the text, English and Korean (support FAQ + account deletion, policy). Change the policy
   whenever an SDK or a switch in the game changes, together with `docs/release/privacy-answers.md` in kjparkdavid/miuu-tailor
-  and both store forms: when the in-game Cloud save screens ship (miuu-tailor #179), and when the money switch goes on (ads,
-  purchases, and then Terms of Use)
+  and both store forms. It covers optional purchases, rewarded ads and cloud save, including builds where these features are disabled.
 - `components/littletailor/page.tsx` — one page shows both languages, its own first (`/littletailor/…` English, `/ko/littletailor/…` Korean), `#en` / `#ko`
-- Anchors the stores use: `/littletailor/privacy/#delete` (Google Play's account-deletion URL)
+- Keep `/littletailor/privacy/#delete` for account deletion and `/littletailor/privacy/#choices` for ad controls. AdMob links the bilingual policy.
 
 ## Adding things
 
