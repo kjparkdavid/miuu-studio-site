@@ -22,7 +22,7 @@ export const TINYSPA = {
   who: { en: "Miuu Studio, a sole proprietorship in Ontario, Canada", ko: "미우 스튜디오(캐나다 온타리오주 개인사업자)" },
   // the terms' date; the policy has its own, since each changes without the other
   updated: { en: "November 2, 2026", ko: "2026년 11월 2일" },
-  privacyUpdated: { en: "December 22, 2026", ko: "2026년 12월 22일" },
+  privacyUpdated: { en: "December 21, 2026", ko: "2026년 12월 21일" },
 } as const;
 
 const email = TINYSPA.supportEmail;
