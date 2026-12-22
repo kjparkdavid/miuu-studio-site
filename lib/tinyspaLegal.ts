@@ -1,6 +1,7 @@
 // Tiny Spa's support page, Privacy Policy and Terms of Use (miuustudio.com/tinyspa), English and Korean.
 // Checked against what 1.0 ships (kjparkdavid/miuu-game: docs/release/privacy-answers.md, the cloud save spec #369
-// and the Firebase swap #381, 2026-11-02). Not reviewed by a lawyer.
+// and the Firebase swap #381, 2026-11-02), and the purchase record 1.0.2 ties to a player (miuu-game #699).
+// Not reviewed by a lawyer.
 //
 // Every page shows both languages: English first on /tinyspa/…, Korean first on /ko/tinyspa/…, each under its own
 // anchor (#en, #ko), because the stores and the AdMob consent message link one URL for both.
@@ -19,7 +20,9 @@ export const TINYSPA = {
   supportEmail: "support@miuustudio.com",
   // the same publisher as Tiny Us (lib/tinyus.ts TINYUS.legal)
   who: { en: "Miuu Studio, a sole proprietorship in Ontario, Canada", ko: "미우 스튜디오(캐나다 온타리오주 개인사업자)" },
+  // the terms' date; the policy has its own, since each changes without the other
   updated: { en: "November 2, 2026", ko: "2026년 11월 2일" },
+  privacyUpdated: { en: "December 21, 2026", ko: "2026년 12월 21일" },
 } as const;
 
 const email = TINYSPA.supportEmail;
@@ -28,7 +31,7 @@ const email = TINYSPA.supportEmail;
 
 const PRIVACY_EN: LegalDoc = {
   title: "Privacy Policy",
-  updated: TINYSPA.updated.en,
+  updated: TINYSPA.privacyUpdated.en,
   intro: [
     `This policy explains what Tiny Spa collects, why, who handles it for us, and the choices you have. Tiny Spa is made by ${TINYSPA.who.en} (“we”, “us”), which is responsible for your personal information. Questions or privacy requests: ${email}.`,
   ],
@@ -52,6 +55,7 @@ const PRIVACY_EN: LegalDoc = {
         [
           "Your save: your spa, progress, coins, items and settings, and the store’s transaction IDs for coin packs you bought (so a pack is never given twice). It’s kept on your phone, and a copy is kept in the cloud (see “Cloud save”).",
           "Purchases: which products you own, read from the App Store or Google Play when you buy or restore. We never see your card or payment details.",
+          "Our purchase record: when you buy something or get a refund, Apple or Google tells us the product, price, currency, country, date and the store’s transaction or order ID. It also carries a code the game makes from your account ID, so we can tell which purchases were made by the same player. The record doesn’t include your name, email or card details, and the code can’t be turned back into your account ID.",
           "Messages you send us, for example a support email, and the support code you include.",
         ],
         "Your account, for cloud save:",
@@ -88,6 +92,7 @@ const PRIVACY_EN: LegalDoc = {
         [
           "To run Tiny Spa: save your spa, back it up, and bring it back when you ask.",
           "To deliver what you buy, restore it, and make sure a coin pack is never given twice.",
+          "To keep our sales and tax records, and to understand what players buy, for example how many come back to buy again. We don’t use the purchase record for ads.",
           "To show the optional reward videos, and to measure them.",
           "To understand how the game is played and what to improve, for example where new players get stuck or which offers are useful, and to find and fix crashes.",
           "To answer you when you contact us.",
@@ -102,9 +107,10 @@ const PRIVACY_EN: LegalDoc = {
         "The companies that help us run Tiny Spa:",
         [
           "Google (Firebase Authentication and Cloud Firestore): your account, sign-in with Apple or Google, and your cloud save. Google stores them for us and doesn’t use them for its own purposes.",
+          "Google (Cloud Functions and Cloud Firestore): our purchase record, stored for us.",
           "Google (Firebase Analytics and Firebase Crashlytics): game activity and crash reports, processed for us.",
           "Google AdMob: the optional reward videos, Google’s consent message where the law requires one, and ad measurement. Google uses this data as described in its privacy policy (policies.google.com/privacy) and at policies.google.com/technologies/partner-sites.",
-          "Apple and Google: sign-in, if you choose it, and payments through the App Store and Google Play. They handle your payment; we only learn which products you own.",
+          "Apple and Google: sign-in, if you choose it, and payments through the App Store and Google Play. They handle your payment, and tell us which products you own and what’s in our purchase record. When you buy, the game gives the store the code made from your account ID, not your name or email.",
         ],
         "We may also share information if the law requires it, to protect people’s safety or our rights, or as part of a merger or sale of the business (we’ll tell you first if this policy would change).",
         "We don’t sell your personal information for money. But like most free games, Tiny Spa lets Google AdMob use your device’s advertising ID to show and measure ads. Some US state laws call this “selling” or “sharing” personal information for targeted advertising. You can turn it off anytime (see “Your choices about ads”).",
@@ -129,6 +135,7 @@ const PRIVACY_EN: LegalDoc = {
         [
           "Your save on your phone: until you delete the game. It may also be in your phone’s own backup (iCloud or Google), which you control.",
           "Your account and cloud save: until you delete them in Settings or ask us to. Daily copies: 7 days.",
+          "Our purchase record: 6 years, for tax. It stays after you delete your account.",
           "Game activity (Firebase Analytics): 14 months.",
           "Crash reports (Firebase Crashlytics): 90 days.",
           "Support emails: as long as we need them to help you, and no longer than 3 years.",
@@ -143,6 +150,7 @@ const PRIVACY_EN: LegalDoc = {
         "In the game: Settings → Cloud save → delete your cloud save. This deletes your cloud save, its daily copies and your account right away, and on iPhone it also ends Tiny Spa’s access to your Sign in with Apple account. The spa on your phone stays, and you can keep playing; the game stops backing it up until you sign in again.",
         `No longer have the game? Email ${email} with the subject “Delete my Tiny Spa data”, and the email address of the Apple or Google account you signed in with, or your support code. We’ll delete your account and cloud save within 30 days and tell you when it’s done.`,
         "Game activity and crash reports are tied to random IDs, not to your account, so we can’t look them up by your email; they’re deleted on the schedule above. Deleting the game from your phone deletes the save on it, and the game gets new random IDs if you install it again.",
+        "Our purchase record stays, because we need it for our sales and tax records (see “How long we keep it”). Once your account is deleted, the code in it no longer leads to any account.",
         "Deleting your data doesn’t cancel or refund purchases. One-time purchases stay with your App Store or Google Play account and can be restored again.",
       ],
     },
@@ -153,6 +161,7 @@ const PRIVACY_EN: LegalDoc = {
         "EEA, UK and Switzerland. Here’s the legal basis for each way we use your information:",
         [
           "Saving and backing up your spa, your account, purchases and the optional reward videos: to provide the game you asked for (contract).",
+          "Our purchase record: to keep the records tax law requires (legal obligation), and to understand our sales (our legitimate interests; you can object anytime by emailing us).",
           "Crash reports, keeping the game safe, answering your messages, and non-personalized ads: our legitimate interests, which we’ve weighed against yours. You can object anytime by emailing us.",
           "Game analytics and personalized ads: your consent, given in Google’s consent message. You can withdraw it anytime in Settings → Ad privacy choices. Withdrawing doesn’t affect what happened before.",
         ],
@@ -173,7 +182,7 @@ const PRIVACY_EN: LegalDoc = {
     {
       h: "Security and where data is stored",
       blocks: [
-        "Your account, cloud save, game activity and crash reports are stored by Google in the United States. They’re encrypted in transit, and Google encrypts them at rest. Only the people at Miuu Studio who need it can see them. No system is perfectly secure, so please keep your Apple or Google account safe.",
+        "Your account, cloud save, purchase record, game activity and crash reports are stored by Google in the United States. They’re encrypted in transit, and Google encrypts them at rest. We also keep a copy of the purchase record on our own server, without the store’s transaction IDs and with the code scrambled again. Only the people at Miuu Studio who need it can see them. No system is perfectly secure, so please keep your Apple or Google account safe.",
         "We’re based in Canada. If you live in Canada, this means your information is stored and used outside your province and outside Canada, and it may be accessed there by courts, law enforcement and national security authorities under US law. Where the law requires, we use safeguards such as standard contractual clauses for transfers.",
       ],
     },
@@ -196,7 +205,7 @@ const PRIVACY_EN: LegalDoc = {
 
 const PRIVACY_KO: LegalDoc = {
   title: "개인정보처리방침",
-  updated: TINYSPA.updated.ko,
+  updated: TINYSPA.privacyUpdated.ko,
   intro: [
     `${TINYSPA.who.ko}(이하 “회사”)는 타이니 스파(이하 “게임”) 이용자의 개인정보를 「개인정보 보호법」 등 관련 법령에 따라 처리합니다. 이 방침은 회사가 어떤 개인정보를 왜 처리하는지, 누구에게 처리를 맡기는지, 이용자가 무엇을 선택할 수 있는지 알려 드립니다. 문의: ${email}`,
   ],
@@ -220,6 +229,7 @@ const PRIVACY_KO: LegalDoc = {
         [
           "저장 데이터: 스파 진행 상황, 코인·아이템, 설정, 구매한 코인 팩의 스토어 거래 ID(같은 상품이 두 번 지급되지 않도록). 휴대폰에 저장되고, 사본이 클라우드에 저장됩니다.",
           "구매 정보: 이용자가 보유한 상품. 구매하거나 복원할 때 App Store 또는 Google Play에서 받아 옵니다. 카드 번호 등 결제 정보는 받지 않습니다.",
+          "구매 기록: 상품을 구매하거나 환불받으면 Apple 또는 Google이 상품, 가격, 통화, 국가, 날짜, 스토어 거래 ID 또는 주문 번호를 회사에 알려 줍니다. 같은 이용자의 구매인지 알 수 있도록 게임이 계정 ID로 만든 코드도 함께 기록됩니다. 이름, 이메일, 카드 정보는 들어 있지 않으며, 이 코드로 계정 ID를 되돌려 알아낼 수 없습니다. 구매할 때 게임은 스토어에 이름이나 이메일이 아닌 이 코드를 전달합니다.",
           "문의 정보: 이용자가 보낸 이메일 주소, 문의 내용, 지원 코드.",
         ],
         "클라우드 저장을 위한 계정:",
@@ -243,6 +253,7 @@ const PRIVACY_KO: LegalDoc = {
         [
           "게임 제공: 스파 저장·백업, 이용자가 요청할 때 스파 복원",
           "구매한 상품 지급·복원, 같은 코인 팩의 중복 지급 방지",
+          "매출·세무 기록 보관과 구매 현황 분석(다시 구매하는 이용자가 얼마나 되는지 등). 구매 기록은 광고에 쓰지 않습니다.",
           "선택형 보상 광고 제공과 광고 측정",
           "게임 이용 분석과 개선(새 이용자가 어디서 막히는지, 어떤 상품이 도움이 되는지 등), 오류 확인과 수정",
           "문의 응대",
@@ -257,6 +268,7 @@ const PRIVACY_KO: LegalDoc = {
         [
           "휴대폰의 저장 데이터: 게임을 삭제할 때까지. 이용자가 관리하는 휴대폰 백업(iCloud, Google)에 포함될 수 있습니다.",
           "계정과 클라우드 저장: 이용자가 설정에서 삭제하거나 삭제를 요청할 때까지. 일별 사본은 7일.",
+          "구매 기록: 세무 목적으로 6년. 계정을 삭제해도 남습니다.",
           "게임 이용 기록(Firebase 애널리틱스): 14개월",
           "오류 기록(Firebase Crashlytics): 90일",
           "문의 이메일: 응대에 필요한 기간, 최대 3년",
@@ -282,7 +294,7 @@ const PRIVACY_KO: LegalDoc = {
       blocks: [
         "회사는 게임 운영을 위해 다음과 같이 개인정보 처리를 위탁합니다. 수탁자가 개인정보를 안전하게 처리하도록 계약으로 정하고 관리합니다.",
         [
-          "Google LLC — Firebase Authentication(계정, Apple·Google 로그인), Cloud Firestore(클라우드 저장), Firebase 애널리틱스(게임 이용 분석), Firebase Crashlytics(오류 분석)",
+          "Google LLC — Firebase Authentication(계정, Apple·Google 로그인), Cloud Firestore(클라우드 저장, 구매 기록), Cloud Functions(구매 기록 처리), Firebase 애널리틱스(게임 이용 분석), Firebase Crashlytics(오류 분석)",
         ],
       ],
     },
@@ -294,8 +306,8 @@ const PRIVACY_KO: LegalDoc = {
           "이전받는 자: Google LLC (개인정보 문의: support.google.com/policies/contact/general_privacy_form)",
           "이전 국가: 미국",
           "이전 일시와 방법: 게임을 이용할 때 수시로, 암호화된 네트워크를 통해 전송",
-          "이전 항목: 익명 계정 ID, 로그인한 경우 이메일 주소·Apple/Google 사용자 식별자·이름·프로필 사진, 저장 데이터와 저장 요약, 기기 ID, 게임 이용 기록, 오류 기록, 광고 식별자, 기기·앱 정보, IP 주소",
-          "이전 목적: 계정과 클라우드 저장 보관, 게임 이용 분석, 오류 분석, 보상형 광고 제공과 측정",
+          "이전 항목: 익명 계정 ID, 로그인한 경우 이메일 주소·Apple/Google 사용자 식별자·이름·프로필 사진, 저장 데이터와 저장 요약, 구매 기록, 기기 ID, 게임 이용 기록, 오류 기록, 광고 식별자, 기기·앱 정보, IP 주소",
+          "이전 목적: 계정과 클라우드 저장 보관, 구매 기록 보관, 게임 이용 분석, 오류 분석, 보상형 광고 제공과 측정",
           "보유 기간: ‘3. 보유 및 이용 기간’과 같음",
         ],
         "국외 이전을 거부하려면 게임 이용을 중단하거나, 설정에서 클라우드 저장을 삭제하면 됩니다. 클라우드 저장을 삭제해도 휴대폰에서는 계속 게임할 수 있지만, 스파를 새 휴대폰으로 옮길 수 없습니다. 맞춤형 광고는 ‘8. 자동 수집 장치와 행태정보’의 방법으로 끌 수 있습니다. 게임 이용 기록과 오류 기록은 게임 운영에 필요해, 이 이전을 거부하면 게임을 이용할 수 없습니다.",
@@ -328,6 +340,7 @@ const PRIVACY_KO: LegalDoc = {
         "게임 안에서: 설정 → 클라우드 저장에서 클라우드 저장을 삭제하면 클라우드 저장, 일별 사본, 계정이 바로 삭제됩니다. iPhone에서는 Apple로 로그인 연결도 해제됩니다. 휴대폰의 스파는 그대로 남아 계속 게임할 수 있고, 다시 로그인할 때까지 백업은 멈춥니다.",
         `게임이 없다면: ${email}로 제목을 “타이니 스파 데이터 삭제”로 하고, 로그인에 쓴 Apple 또는 Google 계정의 이메일 주소나 지원 코드를 함께 보내 주세요. 10일 안에 계정과 클라우드 저장을 삭제하고 알려 드립니다.`,
         "게임 이용 기록과 오류 기록은 계정이 아닌 무작위 ID에 연결되어 있어 이메일로 찾을 수 없으며, 보유 기간이 지나면 삭제됩니다. 게임을 삭제하면 휴대폰의 저장 데이터가 삭제되고, 다시 설치하면 새 무작위 ID가 만들어집니다.",
+        "구매 기록은 매출·세무 기록으로 필요해 삭제되지 않고 남습니다(‘3. 보유 및 이용 기간’ 참고). 계정이 삭제되면 기록 속 코드는 더 이상 어떤 계정과도 연결되지 않습니다.",
         "데이터를 삭제해도 구매가 취소되거나 환불되지는 않습니다. 한 번만 사는 상품은 App Store 또는 Google Play 계정에 남아 다시 복원할 수 있습니다.",
       ],
     },
@@ -336,6 +349,7 @@ const PRIVACY_KO: LegalDoc = {
       blocks: [
         [
           "전송 구간 암호화, 저장 시 암호화(Google 기본 제공)",
+          "회사 서버에 두는 구매 기록 사본에서는 스토어 거래 ID를 빼고, 계정 ID로 만든 코드를 한 번 더 변환",
           "개인정보에 접근할 수 있는 사람을 필요한 인원으로 제한",
           "수탁자(Google)의 보안 통제 활용",
         ],
@@ -366,7 +380,7 @@ const PRIVACY_KO: LegalDoc = {
     {
       h: "15. 방침의 변경",
       blocks: [
-        `이 방침은 ${TINYSPA.updated.ko}부터 적용됩니다. 내용이 바뀌면 위의 날짜를 고치고, 중요한 변경은 게임 안에서도 알려 드립니다.`,
+        `이 방침은 ${TINYSPA.privacyUpdated.ko}부터 적용됩니다. 내용이 바뀌면 위의 날짜를 고치고, 중요한 변경은 게임 안에서도 알려 드립니다.`,
       ],
     },
   ],
@@ -632,7 +646,7 @@ export const SUPPORT: Record<Lang, SupportCopy> = {
         "In the game: Settings → Cloud save → delete your cloud save. Your account, cloud save and its daily copies are deleted right away. The spa on your phone stays.",
         `Without the game: email ${email} with the subject “Delete my Tiny Spa data”, and the email address of the Apple or Google account you signed in with, or your support code. We delete your account and cloud save within 30 days and tell you when it’s done.`,
       ],
-      "Game activity and crash reports use random IDs and are deleted after 14 months and 90 days. Purchases aren’t cancelled or refunded. More in the Privacy Policy.",
+      "Game activity and crash reports use random IDs and are deleted after 14 months and 90 days. Purchases aren’t cancelled or refunded, and our record of them is kept for 6 years for tax, without your name or email. More in the Privacy Policy.",
     ],
     privacy: "Privacy Policy",
     terms: "Terms of Use",
@@ -672,7 +686,7 @@ export const SUPPORT: Record<Lang, SupportCopy> = {
         "게임에서: 설정 → 클라우드 저장에서 클라우드 저장을 삭제하세요. 계정, 클라우드 저장, 일별 사본이 바로 삭제되고, 휴대폰의 스파는 그대로 남아요.",
         `게임이 없다면: ${email}로 제목을 “타이니 스파 데이터 삭제”로 하고, 로그인에 쓴 Apple 또는 Google 계정의 이메일 주소나 지원 코드를 보내 주세요. 10일 안에 계정과 클라우드 저장을 삭제하고 알려 드려요.`,
       ],
-      "게임 이용 기록과 오류 기록은 무작위 ID로 남고 각각 14개월, 90일 뒤 삭제돼요. 구매는 취소되거나 환불되지 않아요. 자세한 내용은 개인정보처리방침에 있어요.",
+      "게임 이용 기록과 오류 기록은 무작위 ID로 남고 각각 14개월, 90일 뒤 삭제돼요. 구매는 취소되거나 환불되지 않고, 구매 기록은 이름이나 이메일 없이 세무 목적으로 6년 동안 보관돼요. 자세한 내용은 개인정보처리방침에 있어요.",
     ],
     privacy: "개인정보처리방침",
     terms: "이용약관",
